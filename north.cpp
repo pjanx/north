@@ -126,7 +126,7 @@ QString TOTP::parse(const std::string &uri)
 	if (!query.hasQueryItem("secret"))
 		return "Missing TOTP secret";
 
-	auto secret = base32_decode(query.queryItemValue("secret"));
+	auto secret = base32_decode(query.queryItemValue("secret").toUpper());
 	if (!secret.has_value())
 		return "Invalid TOTP secret";
 	this->secret = *secret;
